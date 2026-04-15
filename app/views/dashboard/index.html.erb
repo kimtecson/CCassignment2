@@ -1,0 +1,39 @@
+<div style="max-width:900px;margin:0 auto;padding:24px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #e5e7eb;">
+    <strong>Music App</strong>
+    <div>
+      <%= button_to "Logout", logout_path, method: :delete, data: { turbo_method: :delete }, style: "background:transparent;border:1px solid #e5e7eb;border-radius:8px;padding:4px 12px;font-size:12px;cursor:pointer;" %>
+    </div>
+  </div>
+  <h1 style="font-size:22px;font-weight:500;margin-bottom:4px;">Dashboard</h1>
+  <p style="color:#6b7280;font-size:14px;margin-bottom:24px;">Manage your account, subscription, and search for musics.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;">
+      <p style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">User</p>
+      <div style="width:40px;height:40px;border-radius:50%;background:#9FE1CB;color:#085041;display:flex;align-items:center;justify-content:center;font-weight:500;margin-bottom:10px;"><%= current_user.username[0].upcase %></div>
+      <p style="font-weight:500;font-size:14px;margin-bottom:2px;">@<%= current_user.username %></p>
+      <p style="font-size:12px;color:#6b7280;"><%= current_user.email %></p>
+    </div>
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;">
+      <p style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Subscription</p>
+      <p style="font-size:16px;font-weight:500;margin-bottom:6px;">Free plan</p>
+      <span style="background:#E1F5EE;color:#085041;border-radius:20px;font-size:11px;padding:3px 10px;display:inline-block;margin-bottom:14px;">Active</span><br>
+      <a href="#" style="font-size:12px;color:#1D9E75;border:1px solid #5DCAA5;border-radius:6px;padding:4px 10px;">Upgrade plan</a>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;">
+  <p style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Search Music</p>
+  <%= form_with url: songs_path, method: :get, data: { turbo: false } do |f| %>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <%= f.text_field :search,
+          placeholder: "Search by artist or title...",
+          style: "flex:1;height:36px;border:1px solid #d1d5db;border-radius:8px;padding:0 10px;font-size:13px;width:100%;" %>
+      <%= f.submit "Search", style: "background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:0 16px;font-size:13px;cursor:pointer;" %>
+    </div>
+  <% end %>
+  <div style="background:#f9f9f9;border:1px solid #e5e7eb;border-radius:8px;padding:12px;font-size:12px;color:#6b7280;">
+    <%= link_to "Browse all music →", songs_path, style: "color:#1D9E75;" %>
+  </div>
+</div>
+</div>
